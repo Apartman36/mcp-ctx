@@ -231,3 +231,11 @@ def test_probe_result_to_dict_omits_raw_tools_and_instructions() -> None:
     assert "instructions" not in d
     assert d["rss_mb"] == 18.25
     assert d["cold_start_ms"] == 12.8
+
+
+def test_py_typed_marker_exists() -> None:
+    from pathlib import Path
+
+    import mcp_ctx
+
+    assert (Path(mcp_ctx.__file__).resolve().parent / "py.typed").is_file()

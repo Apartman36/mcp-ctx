@@ -48,6 +48,4 @@ jobs:
 
       - name: Packaging sdist and wheel verification
         run: |
-          python -m build --sdist --outdir dist-sdist
-          python -m build --wheel dist-sdist/*.tar.gz --outdir dist-wheel
-          python -c "import glob, zipfile; whl = glob.glob('dist-wheel/*.whl')[0]; zf = zipfile.ZipFile(whl); names = set(zf.namelist()); req = ('mcp_ctx/__init__.py', 'mcp_ctx/cli.py', 'mcp_ctx/probe.py', 'mcp_ctx/analyzer.py', 'mcp_ctx/formatters.py'); missing = [r for r in req if r not in names]; assert not missing, missing; print('Verified wheel:', whl)"
+          python -c "import glob, subprocess, sys, zipfile; subprocess.run([sys.executable, '-m', 'build', '--sdist', '--outdir', 'dist-sdist'], check=True); sdist = glob.glob('dist-sdist/*.tar.gz')[0]; subprocess.run([sys.executable, '-m', 'build', '--wheel', sdist, '--outdir', 'dist-wheel'], check=True); whl = glob.glob('dist-wheel/*.whl')[0]; zf = zipfile.ZipFile(whl); names = set(zf.namelist()); req = ('mcp_ctx/__init__.py', 'mcp_ctx/cli.py', 'mcp_ctx/probe.py', 'mcp_ctx/analyzer.py', 'mcp_ctx/formatters.py', 'mcp_ctx/py.typed'); missing = [r for r in req if r not in names]; assert not missing, missing; print('Verified wheel:', whl)"
