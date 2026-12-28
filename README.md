@@ -14,7 +14,7 @@ Every Model Context Protocol (MCP) server injects its `tools/list` JSON schema a
 
 ## Live Output: `mcp-ctx compare`
 
-Real measurement on Windows 11 (Python 3.11.9) comparing [`win-ssh-gui v3.2.0`](https://github.com/Apartman36/win-ssh-gui) in `--profile core` (7 tools) vs full (14 tools):
+Real measurement on Windows 11 (Python 3.11.9) comparing [`SkyDesk`](https://github.com/Apartman36/skydesk) (formerly `win-ssh-gui`, measured on `v3.2.0`) in `--profile core` (7 tools) vs full (14 tools):
 
 ```bash
 mcp-ctx compare \
@@ -87,7 +87,7 @@ pip install "mcp-ctx[tiktoken]"
 ```bash
 mcp-ctx audit -- python my_mcp_server.py
 mcp-ctx audit --timeout 10 --markdown -- npx -y @modelcontextprotocol/server-filesystem /tmp
-mcp-ctx audit --json -- uvx --from win-ssh-gui win-ssh-gui-mcp --local --profile core
+mcp-ctx audit --json -- uvx --from skydesk skydesk-mcp --local --profile core
 ```
 
 CI regression gates (exit code `1` on breach, `2` on probe/protocol error):
